@@ -1,0 +1,50 @@
+<!-- Formulario reactivo con FormBuilder, FormGroup y validaciones -->
+<div class="card shadow-sm mb-4">
+  <div class="card-header bg-primary text-white">
+    <h5 class="mb-0">Agregar nuevo elemento</h5>
+  </div>
+  <div class="card-body">
+    <form [formGroup]="formulario" (ngSubmit)="enviar()">
+
+      <!-- Campo nombre — vinculado al control del FormGroup -->
+      <div class="mb-3">
+        <label class="form-label fw-semibold">Nombre <span class="text-danger">*</span></label>
+        <input type="text"
+               class="form-control"
+               formControlName="nombre"
+               placeholder="Mínimo 3 caracteres">
+
+        <!-- ngIf + hasError para mostrar mensajes de validación -->
+        <div *ngIf="nombre?.touched && nombre?.invalid">
+          <small class="text-danger" *ngIf="nombre?.hasError('required')">
+            El nombre es requerido.
+          </small>
+          <small class="text-danger" *ngIf="nombre?.hasError('minimoCaracteres')">
+            El nombre debe tener al menos {{ nombre?.getError('minimoCaracteres')?.requerido }} caracteres.
+          </small>
+        </div>
+      </div>
+
+      <!-- Campo descripción — vinculado al control del FormGroup -->
+      <div class="mb-3">
+        <label class="form-label fw-semibold">Descripción <span class="text-danger">*</span></label>
+        <input type="text"
+               class="form-control"
+               formControlName="descripcion"
+               placeholder="Descripción del elemento">
+
+        <!-- ngIf + hasError para mostrar error de requerido -->
+        <div *ngIf="descripcion?.touched && descripcion?.invalid">
+          <small class="text-danger" *ngIf="descripcion?.hasError('required')">
+            La descripción es requerida.
+          </small>
+        </div>
+      </div>
+
+      <button type="submit" class="btn btn-primary w-100">
+        Agregar elemento
+      </button>
+
+    </form>
+  </div>
+</div>

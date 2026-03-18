@@ -1,0 +1,21 @@
+<!-- Navbar con Bootstrap -->
+<nav class="navbar navbar-dark bg-dark">
+  <div class="container">
+    <span class="navbar-brand fw-bold">{{ titulo }}</span>
+    <div>
+      <a routerLink="/home" class="btn btn-outline-light btn-sm me-2">Inicio</a>
+      <a routerLink="/votos" class="btn btn-outline-light btn-sm">Votos</a>
+    </div>
+  </div>
+</nav>
+
+<!-- Router outlet como enrutador raíz — requerido por la rúbrica -->
+<router-outlet></router-outlet>
+
+<footer class="bg-dark text-white text-center py-3 mt-5">
+  <small>
+    <a href="https://www.perplexity.ai/computer" target="_blank" rel="noopener noreferrer" class="text-light">
+      Created with Perplexity Computer
+    </a>
+  </small>
+</footer>

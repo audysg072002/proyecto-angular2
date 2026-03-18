@@ -1,0 +1,56 @@
+<!-- Componente padre que contiene al componente hijo formulario -->
+<!-- Recibe el evento @Output (nuevoItem) emitido por app-formulario -->
+<div class="container mt-4">
+  <h2 class="mb-4 text-primary">Sistema de Votos con Redux</h2>
+
+  <!-- Componente hijo con formulario — (nuevoItem) recibe el Output del hijo -->
+  <app-formulario (nuevoItem)="onNuevoItem($event)"></app-formulario>
+
+  <!-- Listado de items del store Redux -->
+  <div class="card shadow-sm">
+    <div class="card-header bg-success text-white">
+      <h5 class="mb-0">Listado de elementos</h5>
+    </div>
+    <div class="card-body p-0">
+      <ul class="list-group list-group-flush">
+        <li class="list-group-item d-flex justify-content-between align-items-center"
+            *ngFor="let item of items$ | async">
+
+          <span class="fw-semibold">{{ item.nombre }}</span>
+
+          <div class="d-flex align-items-center gap-2">
+            <!-- Votos actuales -->
+            <span class="badge rounded-pill"
+                  [ngClass]="item.votos >= 0 ? 'bg-success' : 'bg-danger'">
+              {{ item.votos }} votos
+            </span>
+
+            <!-- Botón voto a favor -->
+            <button class="btn btn-sm btn-outline-success"
+                    (click)="votar(item.id)">
+              👍
+            </button>
+
+            <!-- Botón voto negativo -->
+            <button class="btn btn-sm btn-outline-danger"
+                    (click)="votarNeg(item.id)">
+              👎
+            </button>
+
+            <!-- Botón borrar -->
+            <button class="btn btn-sm btn-outline-secondary"
+                    (click)="borrar(item.id)">
+              ✕
+            </button>
+          </div>
+
+        </li>
+      </ul>
+
+      <!-- Mensaje si está vacío -->
+      <p *ngIf="(items$ | async)?.length === 0" class="text-center text-muted p-3">
+        No hay elementos. ¡Agrega el primero!
+      </p>
+    </div>
+  </div>
+</div>
